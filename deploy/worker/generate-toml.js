@@ -28,7 +28,7 @@ const tomlString = (value) => JSON.stringify(value).replace(/\u007f/g, '\\u007f'
 
 const managedKeys = new Set([
     'name', 'main', 'compatibility_date', 'compatibility_flags', 'assets', 'images',
-    'd1_databases', 'kv_namespaces', 'r2_buckets', 'vars', 'triggers', 'workers_dev'
+    'd1_databases', 'kv_namespaces', 'r2_buckets', 'vars', 'triggers'
 ]);
 
 // 每层先写普通字段，再写子表，避免字段落入前一个子表。
@@ -130,7 +130,6 @@ let toml = `name = "${name}"
 main = "index.js"
 compatibility_date = "2024-08-21"
 compatibility_flags = ["global_fetch_strictly_public"]
-workers_dev = false
 
 [assets]
 directory = "../../frontend-dist"
